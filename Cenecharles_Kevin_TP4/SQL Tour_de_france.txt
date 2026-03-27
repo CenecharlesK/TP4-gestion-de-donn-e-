@@ -1,0 +1,41 @@
+SQL Tour_de_france
+
+
+1. Select *
+FROM Coureur 
+
+2.SELECT 
+r.classement,c.nom,c.prenom,r.temps,r.abandon
+FROM resultatetape r
+INNER JOIN coureur c ON r.idCoureur = c.dossard
+WHERE r.idEtape = 1
+ORDER BY r.classement;
+
+3.SELECT COUNT(*) AS nombre_abandons
+FROM resultatetape
+WHERE abandon = 1;
+
+4.SELECT c.dossard,c.nom,c.prenom
+FROM coureur c
+INNER JOIN resultatetape r ON c.dossard = r.idCoureur
+WHERE r.idCoureur IS NULL;
+
+5.SELECT c.dossard,c.nom,c.prenom,r.idEtape,r.temps
+FROM resultatetape r
+INNER JOIN coureur c ON r.idCoureur = c.dossard
+WHERE r.temps BETWEEN '07:43:00' AND '07:43:59'
+ORDER BY r.temps;
+
+6.SELECT e.idEquipe,
+COUNT(*) AS nbCoursesGagnees
+FROM Equipe e
+INNER JOIN resultatetape r ON r.idCoureur = e.idEquipe  WHERE r.classement = 1       
+GROUP BY e.idEquipe ORDER BY nbCoursesGagnees DESC;
+
+7.INSERT INTO coureur (`dossard`, `nom`, `prenom`, `dateDeNaissance`, `nationalite`, `idEquipe`) 
+VALUES (171, 'Adam', 'Yates', '1992-08-07', 6, 9)
+
+8.DELETE 
+FROM coureur
+WHERE nom = 'Lars';
+
